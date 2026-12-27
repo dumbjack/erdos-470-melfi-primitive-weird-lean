@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos470.erdos_470.variants.prime_gap_imp_inf_prim_weird"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

@@ -30,7 +30,7 @@ namespace Erdos470
 /--
 Primitive weird numbers are weird numbers such that no proper divisor of $n$ are weird.
 -/
-def PrimitiveWeird : Set ℕ := {n | n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird}
+def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
 
 /-! ### Part 1: Divisor Sum Identities and Abundance Monotonicity -/
 
@@ -94,7 +94,7 @@ private lemma melfi_theorem_1 {k a b p q : ℕ}
     (hba : b + 3 < a) (ha_sq : a ^ 2 < 2 ^ (k - 1))
     (hp_eq : p = 2 ^ (k + 2) - a) (hq_eq : q = 2 ^ (k + 2) + b)
     (hp : Nat.Prime p) (hq : Nat.Prime q) :
-    (2 ^ k * p * q) ∈ PrimitiveWeird := by
+    PrimitiveWeird (2 ^ k * p * q) := by
   have h2k_ge : 64 ≤ 2 ^ k := by
     calc 64 = 2 ^ 6 := by norm_num
       _ ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) hk
@@ -419,7 +419,7 @@ well-known conjectures concerning prime gaps.
 -/
 theorem erdos_470.variants.prime_gap_imp_inf_prim_weird :
     (∀ᶠ n in Filter.atTop, primeGap n < √ (n.nth Nat.Prime) / 10) →
-      Set.Infinite PrimitiveWeird := by
+      Set.Infinite {n | PrimitiveWeird n} := by
   classical
   intro hgap
   rw [Filter.eventually_atTop] at hgap
@@ -565,7 +565,7 @@ theorem erdos_470.variants.prime_gap_imp_inf_prim_weird :
     rcases hp_odd with ⟨u, hu⟩
     rcases hX_even with ⟨v, hv⟩
     exact ⟨v - u - 1, by omega⟩
-  have hpw : (2 ^ k * p * q) ∈ PrimitiveWeird :=
+  have hpw : PrimitiveWeird (2 ^ k * p * q) :=
     melfi_theorem_1 hk6 ha_odd hb_odd hba ha_sq hp_eq hq_eq hp_prime hq_prime
   refine ⟨2 ^ k * p * q, hpw, ?_⟩
   have h1 : 1 ≤ p * q := Nat.mul_pos hp_prime.pos hq_prime.pos

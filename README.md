@@ -1,6 +1,6 @@
 # Erdős Problem 470 — Melfi's Conditional Infiniteness of Primitive Weird Numbers (Lean 4)
 
-Self-contained Lean 4 formalization by **Gemini Neon** of `Erdos470.erdos_470.variants.prime_gap_imp_inf_prim_weird` from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/470.lean) (reference commit `d3dbc6f0a6e87ee69238d653b045db30ca5a6c63`).
+Self-contained Lean 4 formalization by **Gemini Neon** of `Erdos470.erdos_470.variants.prime_gap_imp_inf_prim_weird` from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/cb7ce829bfba29dc3254fc8d616ea4e2d39a493a/FormalConjectures/ErdosProblems/470.lean) (reference commit `cb7ce829bfba29dc3254fc8d616ea4e2d39a493a`).
 
 - **Author / Maintainer**: 洪浩淼 (Hong Haomiao, `@dumbjack`)
 - **Formalized by**: Gemini Neon
@@ -11,7 +11,7 @@ Self-contained Lean 4 formalization by **Gemini Neon** of `Erdos470.erdos_470.va
 ```lean
 theorem Erdos470.erdos_470.variants.prime_gap_imp_inf_prim_weird :
     (∀ᶠ n in Filter.atTop, primeGap n < √ (n.nth Nat.Prime) / 10) →
-      Set.Infinite PrimitiveWeird
+      Set.Infinite {n | PrimitiveWeird n}
 ```
 
 ## Proof Overview

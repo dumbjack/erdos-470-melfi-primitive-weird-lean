@@ -30,7 +30,7 @@ namespace Erdos470
 /--
 Primitive weird numbers are weird numbers such that no proper divisor of $n$ are weird.
 -/
-def PrimitiveWeird : Set ℕ := {n | n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird}
+def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
 
 /--
 Melfi [Me15](https://mathscinet.ams.org/mathscinet/relay-station?mr=3276337) has proved that there
@@ -40,7 +40,7 @@ well-known conjectures concerning prime gaps.
 -/
 theorem erdos_470.variants.prime_gap_imp_inf_prim_weird :
     (∀ᶠ n in Filter.atTop, primeGap n < √ (n.nth Nat.Prime) / 10) →
-      Set.Infinite PrimitiveWeird := by
+      Set.Infinite {n | PrimitiveWeird n} := by
   sorry
 
 end Erdos470
