@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos470.erdos_470.variants.prime_gap_imp_inf_prim_weird"
+  ],
+  "enable_nanoda": false
+}
